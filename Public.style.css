@@ -1,0 +1,404 @@
+/* ==========================================================
+   وصّل — نظام التصميم
+   الهوية: مستوحاة من ألوان التوكتوك السوداني (أخضر/أصفر/طيني)
+   ونهر النيل. الخط: Cairo للعناوين، Tajawal للنصوص.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  /* -- الألوان -- */
+  --nile-teal: #0b4f4a;      /* اللون الأساسي - عمق النيل */
+  --nile-teal-dark: #07332f;
+  --tuktuk-green: #2f6b3a;    /* أخضر جسم التوكتوك */
+  --sun-ochre: #e8b94a;       /* أصفر شمس/توكتوك */
+  --clay-red: #c1502e;        /* طيني/أحمر - للتنبيهات والـ CTA */
+  --sand: #f7f1e3;            /* خلفية رملية دافئة */
+  --sand-deep: #efe4c8;
+  --ink: #1b1b18;             /* نص أساسي */
+  --ink-soft: #55534a;
+  --white: #ffffff;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --shadow-soft: 0 8px 24px rgba(11, 79, 74, 0.14);
+  --shadow-pop: 0 14px 34px rgba(11, 79, 74, 0.22);
+
+  --font-display: 'Cairo', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  direction: rtl;
+  font-family: var(--font-body);
+  background: var(--sand);
+  color: var(--ink);
+}
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+}
+
+/* -------------------- شريط علوي بسيط -------------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--nile-teal);
+  color: var(--white);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.topbar .role-tag {
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* -------------------- شاشة اختيار الدور -------------------- */
+.role-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  gap: 26px;
+  text-align: center;
+}
+
+.role-screen .display {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--nile-teal);
+}
+
+.role-screen .tagline {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  max-width: 320px;
+  margin-top: -14px;
+}
+
+.role-cards {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.role-card {
+  flex: 1;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 26px 14px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.role-card:active { transform: scale(0.97); }
+
+.role-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-pop);
+}
+
+.role-card .icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-card.passenger .icon-wrap { background: var(--sun-ochre); }
+.role-card.driver .icon-wrap { background: var(--tuktuk-green); }
+
+.role-card .icon-wrap svg { width: 30px; height: 30px; }
+
+.role-card .label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* -------------------- الخريطة -------------------- */
+#map {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  z-index: 1;
+}
+
+.map-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+/* -------------------- ورقة سفلية عائمة (Bottom Sheet) -------------------- */
+.sheet {
+  background: var(--white);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.12);
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sheet-handle {
+  width: 42px;
+  height: 5px;
+  background: var(--sand-deep);
+  border-radius: 999px;
+  margin: 0 auto 4px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sand);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.field .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.field .dot.pickup { background: var(--tuktuk-green); }
+.field .dot.dropoff { background: var(--clay-red); }
+
+.field input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  width: 100%;
+  color: var(--ink);
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--clay-red);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background: var(--sand-deep);
+  color: var(--ink);
+}
+
+.btn-online {
+  background: var(--ink-soft);
+  color: var(--white);
+}
+.btn-online.is-online {
+  background: var(--tuktuk-green);
+}
+
+/* -------------------- عداد السعر (توقيت العداد) -------------------- */
+.fare-meter {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--nile-teal);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.fare-meter .label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.fare-meter .amount {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------- حالة البحث عن سائق -------------------- */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  padding: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--clay-red);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.4); }
+}
+
+/* -------------------- بطاقة الرحلة/السائق -------------------- */
+.trip-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--sand);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sun-ochre);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--nile-teal-dark);
+  flex-shrink: 0;
+}
+
+.trip-card .info { flex: 1; }
+.trip-card .name { font-weight: 700; }
+.trip-card .sub { font-size: 0.82rem; color: var(--ink-soft); }
+
+/* -------------------- طلب رحلة جديدة (السائق) -------------------- */
+.request-card {
+  border: 2px solid var(--sun-ochre);
+  background: #fffdf6;
+}
+
+.request-actions {
+  display: flex;
+  gap: 10px;
+}
+.request-actions .btn { flex: 1; }
+
+.countdown-bar {
+  height: 5px;
+  background: var(--sand-deep);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.countdown-bar .fill {
+  height: 100%;
+  background: var(--clay-red);
+  width: 100%;
+  transform-origin: right;
+  animation: shrink 15s linear forwards;
+}
+@keyframes shrink { to { transform: scaleX(0); } }
+
+/* -------------------- تبديل حالة السائق -------------------- */
+.driver-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.earnings {
+  display: flex;
+  gap: 18px;
+  padding: 6px 2px;
+}
+.earnings .item { text-align: center; }
+.earnings .num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--nile-teal);
+  display: block;
+}
+.earnings .lbl { font-size: 0.75rem; color: var(--ink-soft); }
+
+/* -------------------- عام -------------------- */
+.hidden { display: none !important; }
+
+.back-link {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+@media (min-width: 640px) {
+  #app { max-width: 460px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,0.08); min-height: 100vh; }
+}

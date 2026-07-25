@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>وصّل | طلب توكتوك</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <div class="role-screen">
+
+    <!-- شعار وصّل: توكتوك مبسط برسم خطي -->
+    <svg class="brand-mark" width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:72px;height:72px;">
+      <circle cx="32" cy="32" r="31" fill="#0B4F4A"/>
+      <path d="M14 40h4l3-11h14l3 11h4" stroke="#E8B94A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 29h16v-6a3 3 0 0 0-3-3h-10a3 3 0 0 0-3 3v6z" stroke="#E8B94A" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="21" cy="42" r="3.4" fill="#C1502E"/>
+      <circle cx="39" cy="42" r="3.4" fill="#C1502E"/>
+      <path d="M37 20l4-4" stroke="#E8B94A" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <div>
+      <h1 class="display">وصّل</h1>
+      <p class="tagline">توكتوك لحظتك.. في أي حي</p>
+    </div>
+
+    <div class="role-cards">
+      <a href="passenger.html" class="role-card passenger">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B4F4A" stroke-width="2">
+            <path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4z"/>
+            <path d="M4 21v-1a8 8 0 0 1 16 0v1"/>
+          </svg>
+        </div>
+        <span class="label">راكب</span>
+      </a>
+
+      <a href="driver.html" class="role-card driver">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <path d="M3 17h1l2-6h12l2 6h1"/>
+            <path d="M7 13V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/>
+            <circle cx="7.5" cy="19" r="1.6" fill="#ffffff"/>
+            <circle cx="16.5" cy="19" r="1.6" fill="#ffffff"/>
+          </svg>
+        </div>
+        <span class="label">سائق</span>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>وصّل | راكب</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="31" fill="#E8B94A"/>
+        <path d="M14 40h4l3-11h14l3 11h4" stroke="#0B4F4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="42" r="3.4" fill="#C1502E"/>
+        <circle cx="39" cy="42" r="3.4" fill="#C1502E"/>
+      </svg>
+      وصّل
+    </div>
+    <a href="index.html" class="role-tag" style="color:var(--ink);text-decoration:none;">راكب ⟵ رجوع</a>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map"></div>
+  </div>
+
+  <!-- ورقة طلب الرحلة -->
+  <div class="sheet" id="requestSheet">
+    <div class="sheet-handle"></div>
+
+    <div class="field">
+      <span class="dot pickup"></span>
+      <input id="pickupInput" placeholder="نقطة الانطلاق (موقعك الحالي)" readonly />
+    </div>
+    <div class="field">
+      <span class="dot dropoff"></span>
+      <input id="dropoffInput" placeholder="اضغط على الخريطة لتحديد الوجهة" readonly />
+    </div>
+
+    <p class="hint" id="hintText">حرّك الخريطة واضغط على المكان اللي تبي توصله.</p>
+
+    <div class="fare-meter hidden" id="fareMeter">
+      <span class="label">السعر التقريبي</span>
+      <span class="amount"><span id="fareAmount">0</span> ج.س</span>
+    </div>
+
+    <button class="btn btn-primary" id="requestBtn" disabled>اطلب توكتوك</button>
+  </div>
+
+  <!-- ورقة البحث عن سائق -->
+  <div class="sheet hidden" id="searchingSheet">
+    <div class="sheet-handle"></div>
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      جاري البحث عن أقرب سائق...
+    </div>
+    <button class="btn btn-secondary" id="cancelSearchBtn">إلغاء الطلب</button>
+  </div>
+
+  <!-- ورقة الرحلة الجارية -->
+  <div class="sheet hidden" id="tripSheet">
+    <div class="sheet-handle"></div>
+    <div class="trip-card">
+      <div class="avatar" id="driverInitial">؟</div>
+      <div class="info">
+        <div class="name" id="driverName">السائق</div>
+        <div class="sub">في الطريق إليك</div>
+      </div>
+    </div>
+    <button class="btn btn-secondary" id="shareTripBtn">مشاركة الرحلة مع شخص موثوق</button>
+  </div>
+
+  <!-- ورقة لا يوجد سائق -->
+  <div class="sheet hidden" id="noDriverSheet">
+    <div class="sheet-handle"></div>
+    <p class="hint" style="text-align:center;font-size:0.95rem;">لا يوجد سائقون متاحون حاليًا في منطقتك. حاول مرة أخرى بعد قليل.</p>
+    <button class="btn btn-primary" id="retryBtn">حاول مرة أخرى</button>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="passenger.js"></script>
+</body>
+</html>

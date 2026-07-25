@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>وصّل | سائق</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="31" fill="#2F6B3A"/>
+        <path d="M14 40h4l3-11h14l3 11h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="42" r="3.4" fill="#E8B94A"/>
+        <circle cx="39" cy="42" r="3.4" fill="#E8B94A"/>
+      </svg>
+      وصّل
+    </div>
+    <a href="index.html" class="role-tag" style="color:var(--ink);text-decoration:none;">سائق ⟵ رجوع</a>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map"></div>
+  </div>
+
+  <!-- ورقة التحكم الرئيسية للسائق -->
+  <div class="sheet" id="mainSheet">
+    <div class="sheet-handle"></div>
+
+    <div class="earnings">
+      <div class="item"><span class="num" id="tripsCount">0</span><span class="lbl">رحلات اليوم</span></div>
+      <div class="item"><span class="num" id="earningsAmount">0</span><span class="lbl">أرباح اليوم (ج.س)</span></div>
+    </div>
+
+    <div class="driver-toggle-bar">
+      <button class="btn btn-online" id="onlineToggle" style="flex:1;">اضغط لتصبح متصلًا</button>
+    </div>
+
+    <div class="status-pill" id="waitingHint">
+      اضغط "متصل" عشان تبدأ استقبال طلبات الركوب.
+    </div>
+  </div>
+
+  <!-- ورقة طلب رحلة جديد -->
+  <div class="sheet request-card hidden" id="requestSheet">
+    <div class="sheet-handle"></div>
+    <div class="countdown-bar"><div class="fill" id="countdownFill"></div></div>
+    <div class="trip-card">
+      <div class="avatar" id="reqInitial">؟</div>
+      <div class="info">
+        <div class="name" id="reqName">راكب</div>
+        <div class="sub" id="reqDistance">-- كم</div>
+      </div>
+    </div>
+    <div class="fare-meter">
+      <span class="label">أجرة الرحلة</span>
+      <span class="amount"><span id="reqFare">0</span> ج.س</span>
+    </div>
+    <div class="request-actions">
+      <button class="btn btn-secondary" id="declineBtn">رفض</button>
+      <button class="btn btn-primary" id="acceptBtn">قبول</button>
+    </div>
+  </div>
+
+  <!-- ورقة الرحلة الجارية -->
+  <div class="sheet hidden" id="activeTripSheet">
+    <div class="sheet-handle"></div>
+    <div class="trip-card">
+      <div class="avatar" id="activeInitial">؟</div>
+      <div class="info">
+        <div class="name" id="activeName">راكب</div>
+        <div class="sub">توجّه إلى نقطة الانطلاق ثم الوجهة</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="completeBtn">إنهاء الرحلة (تم التوصيل)</button>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="driver.js"></script>
+</body>
+</html>
